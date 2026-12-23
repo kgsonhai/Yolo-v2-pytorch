@@ -1,19 +1,29 @@
-# [PYTORCH] YOLO (You Only Look Once)
+# YOLOv2 Object Detection in PyTorch
 
-## Introduction
+This repository is a fork of [vietnh1009/Yolo-v2-pytorch](https://github.com/vietnh1009/Yolo-v2-pytorch). It contains training and evaluation scripts for Pascal VOC and COCO, with examples from the upstream project.
 
-Here is my pytorch implementation of the model described in the paper **YOLO9000: Better, Faster, Stronger** [paper](https://arxiv.org/abs/1612.08242). 
-<p align="center">
-  <img src="demo/video.gif"><br/>
-  <i>An example of my model's output.</i>
-</p>
+## Detection examples
 
-## How to use my code
+<p><img src="demo/voc2007_1.jpg" alt="Pascal VOC 2007 detection example" width="47%"> <img src="demo/coco2014_1.jpg" alt="COCO 2014 detection example" width="47%"></p>
 
-With my code, you can:
-* **Train your model from scratch**
-* **Train your model with my trained model**
-* **Evaluate test images with either my trained model or yours**
+[Watch the original video demo](https://github.com/kgsonhai/Yolo-v2-pytorch/blob/master/demo/video.gif) · [View the VOC training curve](demo/voc2007.png) · [View the COCO training curve](demo/coco2014.png)
+
+## Choose an entry point
+
+| Task | Pascal VOC | COCO |
+| --- | --- | --- |
+| Train | [train_voc.py](train_voc.py) | [train_coco.py](train_coco.py) |
+| Detect objects in images | [test_voc_images.py](test_voc_images.py) | [test_coco_images.py](test_coco_images.py) |
+| Process video | [test_voc_video.py](test_voc_video.py) | [test_coco_video.py](test_coco_video.py) |
+| Evaluate a dataset | [test_voc_dataset.py](test_voc_dataset.py) | [test_coco_dataset.py](test_coco_dataset.py) |
+
+The [network](src/yolo_net.py), [loss function](src/loss.py) and [augmentation pipeline](src/data_augmentation.py) are shared across experiments. The original implementation targets Python 3.6 and PyTorch 0.4. Use an isolated environment and review the dataset and checkpoint paths before running a script.
+
+## Upstream documentation
+
+The instructions, reported results and example images below come from the original project.
+
+[YOLO9000: Better, Faster, Stronger](https://arxiv.org/abs/1612.08242)
 
 ## Requirements:
 
